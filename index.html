@@ -455,9 +455,60 @@
         color: #c084fc;
         font-family: monospace;
       }
+
+      /* =====================================
+   CHRISTMAS SNOW EFFECT
+===================================== */
+
+      #snow-overlay {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 999;
+      }
+
+      .snow {
+        position: absolute;
+        top: -15px;
+        left: var(--snow-left);
+        width: var(--snow-size);
+        height: var(--snow-size);
+        background: #fff;
+        border-radius: 50%;
+        opacity: var(--snow-opacity);
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.6);
+
+        animation: snow-fall var(--snow-duration) var(--snow-delay) linear
+          infinite;
+
+        will-change: transform;
+      }
+
+      @keyframes snow-fall {
+        0% {
+          transform: translate3d(0, -10vh, 0);
+        }
+
+        100% {
+          transform: translate3d(var(--snow-drift), 110vh, 0);
+        }
+      }
+
+      /* Respect users who prefer reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        #snow-overlay {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body class="bg-dark-void bg-black">
+    <!-- Christmas Snow Effect -->
+    <div id="snow-overlay" aria-hidden="true"></div>
+
     <!-- modern navigation -->
     <nav
       class="navbar navbar-expand-lg py-3 sticky-top"
@@ -922,7 +973,7 @@
                   class="platform-gif overflow-hidden bg-dark rounded-4 d-flex align-items-center justify-content-center border border-secondary"
                 >
                   <img
-                    src="resources/ios.gif"
+                    src="resources/ios.GIF"
                     alt="ios gif"
                     style="width: 100%; height: 100%; object-fit: contain"
                     onerror="
@@ -1202,7 +1253,7 @@
                     style="width: 100%; height: 100%; object-fit: cover"
                   />
                 </div>
-                 <span
+                <span
                   class="badge bg-gradient text-white px-3 py-2 rounded-pill"
                   style="
                     background: #a0148f;
@@ -1507,7 +1558,7 @@
 
       //Change tools link here
       function callfreetools() {
-        window.location.href = "https://www.mediafire.com/file/eyo0akn86xx1484/OGGY_SENSI_FREE_TOOL%25F0%259F%25A7%2583.zip/file";
+        window.location.href = "";
       }
 
       // Toggle plan details with arrow rotation
@@ -1565,6 +1616,48 @@
           if (el.getBoundingClientRect().top < window.innerHeight - 100)
             el.classList.add("active");
         });
+      });
+
+      /* =====================================
+   CHRISTMAS SNOW EFFECT
+===================================== */
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const snowContainer = document.getElementById("snow-overlay");
+
+        if (!snowContainer) {
+          return;
+        }
+
+        // Respect reduced motion preference
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return;
+        }
+
+        const totalSnowflakes = 150;
+
+        for (let i = 0; i < totalSnowflakes; i++) {
+          const snowflake = document.createElement("div");
+
+          snowflake.className = "snow";
+
+          // Random snowflake properties
+          const size = Math.random() * 5 + 2;
+          const left = Math.random() * 100;
+          const opacity = Math.random() * 0.7 + 0.3;
+          const duration = Math.random() * 15 + 10;
+          const delay = Math.random() * -25;
+          const drift = (Math.random() - 0.5) * 160;
+
+          snowflake.style.setProperty("--snow-size", size + "px");
+          snowflake.style.setProperty("--snow-left", left + "vw");
+          snowflake.style.setProperty("--snow-opacity", opacity);
+          snowflake.style.setProperty("--snow-duration", duration + "s");
+          snowflake.style.setProperty("--snow-delay", delay + "s");
+          snowflake.style.setProperty("--snow-drift", drift + "px");
+
+          snowContainer.appendChild(snowflake);
+        }
       });
     </script>
     <style>
